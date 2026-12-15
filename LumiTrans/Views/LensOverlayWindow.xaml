@@ -1,0 +1,155 @@
+<Window x:Class="LumiTrans.Views.LensOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LumiTrans Lens Overlay"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <!-- Edge-to-Edge Scanned Image + Overlays (+ Optional Side Text Panel) -->
+    <StackPanel Orientation="Horizontal" Margin="0">
+        <Border x:Name="ImageHostBorder"
+                BorderBrush="#4060CDFF"
+                BorderThickness="0.5"
+                CornerRadius="0"
+                Background="#14161D">
+            <Grid x:Name="OverlayStage">
+                <Image x:Name="CapturedImage"
+                       Stretch="Fill"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+
+                <!-- Layer 1: In-place Translated Blocks -->
+                <Canvas x:Name="TranslatedCanvas" IsHitTestVisible="True" />
+
+                <!-- Layer 2: Interactive Original Text Selection -->
+                <Canvas x:Name="SelectionCanvas"
+                        Visibility="Collapsed"
+                        Background="#01000000"
+                        Cursor="IBeam"
+                        MouseLeftButtonDown="SelectionCanvas_MouseLeftButtonDown"
+                        MouseMove="SelectionCanvas_MouseMove"
+                        MouseLeftButtonUp="SelectionCanvas_MouseLeftButtonUp">
+                    <Border x:Name="DragSelectBox"
+                            Visibility="Collapsed"
+                            Background="#330078D4"
+                            BorderBrush="#FF60CDFF"
+                            BorderThickness="1"
+                            IsHitTestVisible="False" />
+                </Canvas>
+
+                <!-- Compact Scanning Indicator -->
+                <Border x:Name="StatusBanner"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Background="#E014161D"
+                        CornerRadius="6"
+                        Padding="12,7"
+                        Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <ProgressBar IsIndeterminate="True" Width="60" Height="3" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText" Text="Đang quét..." Foreground="White" FontSize="12" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Compact Toast -->
+                <Border x:Name="ToastBanner"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,6"
+                        Background="#E61B7A43"
+                        CornerRadius="6"
+                        Padding="10,4"
+                        Visibility="Collapsed"
+                        IsHitTestVisible="False">
+                    <TextBlock x:Name="ToastText" Foreground="White" FontSize="11.5" FontWeight="SemiBold" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Edge-to-Edge Side Panel for Raw Original & Translated Text -->
+        <Border x:Name="SideTextPanel"
+                Visibility="Collapsed"
+                Width="320"
+                Margin="2,0,0,0"
+                Background="#F514161D"
+                BorderBrush="#2CFFFFFF"
+                BorderThickness="1"
+                Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="1" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="10,6,8,2">
+                    <TextBlock x:Name="EngineLabel"
+                               Text="Gốc"
+                               Foreground="#887CC8FF"
+                               FontSize="11"
+                               VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right"
+                            Content="Copy"
+                            FontSize="10.5"
+                            Padding="6,1"
+                            HorizontalAlignment="Right"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="CopyOriginalAll_Click" />
+                </DockPanel>
+
+                <TextBox x:Name="OriginalFullBox"
+                         Grid.Row="1"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Background="Transparent"
+                         Foreground="#DDFFFFFF"
+                         BorderThickness="0"
+                         Padding="10,4,10,8"
+                         FontSize="14"
+                         MinHeight="90"
+                         MaxHeight="240" />
+
+                <Border Grid.Row="2" Background="#1FFFFFFF" />
+
+                <DockPanel Grid.Row="3" Margin="10,6,8,2">
+                    <TextBlock Text="Dịch"
+                               Foreground="#8880E2A7"
+                               FontSize="11"
+                               VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right"
+                            Content="Copy"
+                            FontSize="10.5"
+                            Padding="6,1"
+                            HorizontalAlignment="Right"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="CopyTranslatedAll_Click" />
+                </DockPanel>
+
+                <TextBox x:Name="TranslatedFullBox"
+                         Grid.Row="4"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Background="Transparent"
+                         Foreground="White"
+                         BorderThickness="0"
+                         Padding="10,4,10,10"
+                         FontSize="15.5"
+                         FontWeight="Medium"
+                         MinHeight="90"
+                         MaxHeight="260" />
+            </Grid>
+        </Border>
+    </StackPanel>
+</Window>
